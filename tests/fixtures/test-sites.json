@@ -1,0 +1,12 @@
+[
+  {
+    "site_id": "test-site-001",
+    "origin_whitelist": "*",
+    "style_prompt": null
+  },
+  {
+    "site_id": "test-site-002",
+    "origin_whitelist": "localhost,127.0.0.1,*.example.com",
+    "style_prompt": "Please use a vibrant, cartoon style with bright colors"
+  }
+]

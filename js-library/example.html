@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nanify JS Library - Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #555;
+      margin-top: 40px;
+      padding: 10px;
+      background-color: #e9ecef;
+      border-left: 4px solid #007bff;
+    }
+    .image-container {
+      margin: 20px 0;
+      padding: 15px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .image-container h3 {
+      margin-top: 0;
+      color: #666;
+      font-size: 16px;
+    }
+    .image-container img {
+      display: block;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .code {
+      background-color: #f8f9fa;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .note {
+      background-color: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Nanify JS Library - Example Page</h1>
+  
+  <div class="note">
+    <strong>⚠️ Important:</strong> This example page demonstrates the Nanify library. 
+    Images will be loaded from the API specified in the script tag's <code>data-api-url</code> attribute.
+    Make sure the API server is running before testing.
+  </div>
+
+  <h2>📝 What to Expect</h2>
+  <p>
+    When this page loads, the Nanify library will:
+  </p>
+  <ol>
+    <li>Find all <code>&lt;img&gt;</code> tags with <code>mimetype="image/text-prompt"</code></li>
+    <li>Extract the prompt from either the <code>prompt</code> attribute or <code>alt</code> text</li>
+    <li>Build API URLs with proper query parameters</li>
+    <li>Set the image source to trigger AI image generation</li>
+    <li>Show grey placeholders for images without valid prompts</li>
+  </ol>
+
+  <h2>✅ Example 1: Basic Image with Explicit Prompt</h2>
+  <div class="image-container">
+    <h3>A standard image with a prompt attribute</h3>
+    <div class="code">
+&lt;img 
+  mimetype="image/text-prompt" 
+  prompt="a cute orange cat playing with a ball of yarn" 
+  site_id="demo123" 
+  width="400" 
+  height="400"
+  alt="Cute cat with yarn"
+/&gt;
+    </div>
+    <img 
+      mimetype="image/text-prompt" 
+      prompt="a cute orange cat playing with a ball of yarn" 
+      site_id="demo123" 
+      width="400" 
+      height="400"
+      alt="Cute cat with yarn"
+    />
+  </div>
+
+  <h2>✅ Example 2: Using Alt Text as Prompt Fallback</h2>
+  <div class="image-container">
+    <h3>No prompt attribute - will use alt text instead</h3>
+    <div class="code">
+&lt;img 
+  mimetype="image/text-prompt" 
+  alt="a beautiful sunset over mountains with purple and orange sky" 
+  site_id="demo123" 
+  width="500" 
+  height="300"
+/&gt;
+    </div>
+    <img 
+      mimetype="image/text-prompt" 
+      alt="a beautiful sunset over mountains with purple and orange sky" 
+      site_id="demo123" 
+      width="500" 
+      height="300"
+    />
+  </div>
+
+  <h2>❌ Example 3: Missing Prompt and Alt (Grey Placeholder)</h2>
+  <div class="image-container">
+    <h3>Neither prompt nor alt provided - will show grey placeholder</h3>
+    <div class="code">
+&lt;img 
+  mimetype="image/text-prompt" 
+  site_id="demo123" 
+  width="300" 
+  height="300"
+/&gt;
+    </div>
+    <img 
+      mimetype="image/text-prompt" 
+      site_id="demo123" 
+      width="300" 
+      height="300"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ This should display as a grey placeholder since no prompt was provided
+    </p>
+  </div>
+
+  <h2>📁 Example 4: Using Namespace for Organization</h2>
+  <div class="image-container">
+    <h3>Images can be organized with namespaces</h3>
+    <div class="code">
+&lt;img 
+  mimetype="image/text-prompt" 
+  prompt="modern minimalist office workspace with plants" 
+  site_id="demo123" 
+  namespace="homepage/hero"
+  width="600" 
+  height="400"
+  alt="Office workspace"
+/&gt;
+    </div>
+    <img 
+      mimetype="image/text-prompt" 
+      prompt="modern minimalist office workspace with plants" 
+      site_id="demo123" 
+      namespace="homepage/hero"
+      width="600" 
+      height="400"
+      alt="Office workspace"
+    />
+  </div>
+
+  <h2>🔄 Example 5: Disabling Cache</h2>
+  <div class="image-container">
+    <h3>Dynamic content with caching disabled</h3>
+    <div class="code">
+&lt;img 
+  mimetype="image/text-prompt" 
+  prompt="abstract colorful geometric pattern" 
+  site_id="demo123" 
+  caching="false"
+  width="350" 
+  height="350"
+  alt="Abstract pattern"
+/&gt;
+    </div>
+    <img 
+      mimetype="image/text-prompt" 
+      prompt="abstract colorful geometric pattern" 
+      site_id="demo123" 
+      caching="false"
+      width="350" 
+      height="350"
+      alt="Abstract pattern"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ This image has caching disabled (caching="false")
+    </p>
+  </div>
+
+  <h2>🖼️ Example 6: Gallery with Different Sizes</h2>
+  <div class="gallery">
+    <div class="image-container">
+      <h3>Small Square (200x200)</h3>
+      <img 
+        mimetype="image/text-prompt" 
+        prompt="a red apple on a white background" 
+        site_id="demo123" 
+        width="200" 
+        height="200"
+        alt="Red apple"
+      />
+    </div>
+    
+    <div class="image-container">
+      <h3>Medium Rectangle (300x200)</h3>
+      <img 
+        mimetype="image/text-prompt" 
+        prompt="a blue butterfly on a flower" 
+        site_id="demo123" 
+        width="300" 
+        height="200"
+        alt="Blue butterfly"
+      />
+    </div>
+    
+    <div class="image-container">
+      <h3>Wide Banner (400x150)</h3>
+      <img 
+        mimetype="image/text-prompt" 
+        prompt="panoramic view of a beach with palm trees" 
+        site_id="demo123" 
+        width="400" 
+        height="150"
+        alt="Beach panorama"
+      />
+    </div>
+  </div>
+
+  <h2>🔧 Example 7: Advanced Usage with All Attributes</h2>
+  <div class="image-container">
+    <h3>Using all available attributes together</h3>
+    <div class="code">
+&lt;img 
+  mimetype="image/text-prompt" 
+  prompt="futuristic cityscape at night with neon lights" 
+  site_id="demo123" 
+  namespace="gallery/scifi"
+  width="700" 
+  height="400"
+  caching="true"
+  alt="Futuristic city"
+/&gt;
+    </div>
+    <img 
+      mimetype="image/text-prompt" 
+      prompt="futuristic cityscape at night with neon lights" 
+      site_id="demo123" 
+      namespace="gallery/scifi"
+      width="700" 
+      height="400"
+      caching="true"
+      alt="Futuristic city"
+    />
+  </div>
+
+  <h2>📋 Testing Checklist</h2>
+  <div class="note">
+    <p><strong>After the page loads, verify:</strong></p>
+    <ul>
+      <li>✓ Images 1, 2, 4-7 should show API-generated images (or loading state)</li>
+      <li>✓ Image 3 should show a grey placeholder (no prompt provided)</li>
+      <li>✓ Check browser console for Nanify debug messages</li>
+      <li>✓ Inspect Network tab to see API requests being made</li>
+      <li>✓ Verify URL parameters are correctly formatted</li>
+      <li>✓ The <code>mimetype</code> attribute should be removed after processing</li>
+    </ul>
+  </div>
+
+  <!-- Load the Nanify library - adjust the path and API URL as needed -->
+  <!-- For local testing, use the built version from dist/ -->
+  <script src="dist/nanify.js" data-api-url="http://localhost:3001"></script>
+  
+  <!-- Alternative: Use the minified version -->
+  <!-- <script src="dist/nanify.min.js" data-api-url="http://localhost:3001"></script> -->
+  
+  <!-- For module imports (uncomment if testing as module) -->
+  <!-- <script type="module">
+    import { init } from './dist/nanify.esm.js';
+    init({ 
+      apiUrl: 'http://localhost:3001',
+      debug: true 
+    });
+  </script> -->
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "creditsPerDollar": 20,
+  "minimumPurchase": 5,
+  "maximumPurchase": 500,
+  "initialCredits": 100
+}

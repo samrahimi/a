@@ -1,0 +1,37 @@
+{
+  "name": "nanify-imaging",
+  "version": "1.0.0",
+  "description": "Declarative generative imaging service",
+  "private": true,
+  "workspaces": [
+    "api",
+    "dashboard",
+    "js-library"
+  ],
+  "scripts": {
+    "migrate": "yarn ts-node database/migrate.ts",
+    "setup-test": "yarn ts-node --project tests/tsconfig.json tests/setup-test-db.ts",
+    "test": "yarn ts-node --project tests/tsconfig.json tests/run-all-tests.ts",
+    "dev:api": "cd api && yarn dev",
+    "dev:dashboard": "cd dashboard && yarn dev",
+    "dev": "concurrently \"yarn dev:api\" \"yarn dev:dashboard\"",
+    "build:api": "cd api && yarn build",
+    "build:dashboard": "cd dashboard && yarn build",
+    "build:library": "cd js-library && yarn build",
+    "build": "yarn build:api && yarn build:dashboard && yarn build:library",
+    "clean": "yarn workspaces run clean && rm -rf node_modules",
+    "lint": "yarn workspaces run lint",
+    "format": "yarn workspaces run format"
+  },
+  "devDependencies": {
+    "@types/node-fetch": "2",
+    "node-fetch": "2",
+    "prettier": "^3.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "yarn": ">=1.22.0"
+  }
+}

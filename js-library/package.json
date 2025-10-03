@@ -1,0 +1,38 @@
+{
+  "name": "@nanify/js-library",
+  "version": "1.0.0",
+  "description": "Frontend transformation library for Nanify imaging",
+  "type": "module",
+  "main": "dist/nanify.js",
+  "module": "dist/nanify.esm.js",
+  "types": "dist/nanify.d.ts",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "yarn build",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "imaging",
+    "ai",
+    "generative",
+    "frontend"
+  ],
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "rollup": "^4.9.1",
+    "@rollup/plugin-typescript": "^11.1.5",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "rollup-plugin-terser": "^7.0.2",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "tslib": "^2.6.2"
+  }
+}
