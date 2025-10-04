@@ -31,7 +31,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 });
 
 // Load pricing config
-const pricingConfigPath = '/Users/imac/nanify.io/config/pricing-config.json'
+const pricingConfigPath = process.env.PRICE_CONFIG_PATH || path.join(process.cwd(), 'config', 'pricing-config.json');
 let pricingConfig: any = null;
 
 async function getPricingConfig() {
