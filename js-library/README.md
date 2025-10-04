@@ -4,17 +4,17 @@ Frontend library for transforming declarative image tags into AI-generated image
 
 ## Overview
 
-Nanify allows you to use simple HTML image tags with text prompts that are automatically transformed into API calls to generate AI images. Just add the `mimetype="image/text-prompt"` attribute and a prompt, and Nanify handles the rest.
+Nanify allows you to use simple HTML image tags with text prompts that are automatically transformed into API calls to generate AI images. Just add `type="prompt"` (or `mimetype="image/text-prompt"`) and a prompt attribute, and Nanify handles the rest.
 
 ## Installation
 
 ### Via Script Tag (Recommended for Quick Start)
 
 ```html
-<script src="https://cdn.example.com/nanify.min.js" data-api-url="https://imaging.example.com"></script>
+<script src="https://cdn.example.com/nanify.min.js" data-api-url="https://imaging.example.com" data-site-id="your-site-id"></script>
 ```
 
-The library will automatically initialize and process all images on the page.
+The library will automatically initialize and process all images on the page. By setting `data-site-id` on the script tag, you configure the site ID globally for all images on the page.
 
 ### Via NPM/Yarn
 
@@ -30,37 +30,46 @@ Then in your JavaScript:
 import { init } from '@nanify/js-library';
 
 // Initialize with custom configuration
-init({ 
+init({
   apiUrl: 'https://imaging.example.com',
-  debug: true 
+  siteId: 'your-site-id',
+  debug: true
 });
 ```
 
 ## Basic Usage
 
-### Simple Example
+### Simple Example (Global Site ID - Recommended)
+
+With global site ID configured in the script tag, you don't need to add `site_id` to each image:
 
 ```html
-<img 
-  mimetype="image/text-prompt" 
-  prompt="a cute cat playing with yarn" 
-  site_id="mysite123" 
-  width="300" 
-  height="300" 
+<!-- Set site_id once in the script tag -->
+<script src="https://cdn.example.com/nanify.min.js"
+        data-api-url="https://imaging.example.com"
+        data-site-id="mysite123"></script>
+
+<!-- Then use images without site_id attribute -->
+<img
+  type="prompt"
+  prompt="a cute cat playing with yarn"
+  width="300"
+  height="300"
   alt="A cute cat"
 />
 ```
+
+You can also use the longer `mimetype="image/text-prompt"` syntax if you prefer - both work identically.
 
 ### Using Alt Text as Fallback
 
 If you don't provide a `prompt` attribute, Nanify will use the `alt` text:
 
 ```html
-<img 
-  mimetype="image/text-prompt" 
-  alt="a beautiful sunset over mountains" 
-  site_id="mysite123" 
-  width="400" 
+<img
+  type="prompt"
+  alt="a beautiful sunset over mountains"
+  width="400"
   height="300"
 />
 ```
@@ -70,12 +79,11 @@ If you don't provide a `prompt` attribute, Nanify will use the `alt` text:
 Organize your images with namespaces:
 
 ```html
-<img 
-  mimetype="image/text-prompt" 
-  prompt="hero image for homepage" 
-  site_id="mysite123" 
+<img
+  type="prompt"
+  prompt="hero image for homepage"
   namespace="homepage/hero"
-  width="1200" 
+  width="1200"
   height="600"
 />
 ```
@@ -85,12 +93,25 @@ Organize your images with namespaces:
 By default, images are cached. To disable:
 
 ```html
-<img 
-  mimetype="image/text-prompt" 
-  prompt="dynamic content that changes" 
-  site_id="mysite123" 
+<img
+  type="prompt"
+  prompt="dynamic content that changes"
   caching="false"
-  width="300" 
+  width="300"
+  height="300"
+/>
+```
+
+### Override Global Site ID (if needed)
+
+You can still override the global site_id per image if needed:
+
+```html
+<img
+  type="prompt"
+  prompt="image from a different site"
+  site_id="different-site-id"
+  width="300"
   height="300"
 />
 ```
@@ -99,10 +120,10 @@ By default, images are cached. To disable:
 
 | Attribute | Required | Default | Description |
 |-----------|----------|---------|-------------|
-| `mimetype` | Yes | - | Must be `"image/text-prompt"` to be processed |
+| `type` or `mimetype` | Yes | - | Use `type="prompt"` or `mimetype="image/text-prompt"` to mark images for processing |
 | `prompt` | Conditional* | - | Text prompt for image generation |
 | `alt` | Conditional* | - | Alternative text; used as prompt if `prompt` is missing |
-| `site_id` | Yes | - | Your Nanify site identifier |
+| `site_id` | Conditional** | - | Your Nanify site identifier (can be set globally or per image) |
 | `namespace` | No | - | Optional namespace for organizing images |
 | `width` | No | - | Desired image width in pixels |
 | `height` | No | - | Desired image height in pixels |
@@ -110,14 +131,18 @@ By default, images are cached. To disable:
 
 \* Either `prompt` or `alt` must be provided. If neither is present, a grey placeholder will be shown.
 
+\** `site_id` must be set either globally (via script tag `data-site-id` or init config) or on individual images. Per-image `site_id` overrides the global setting.
+
 ## Configuration Options
 
 ### Script Tag Configuration
 
-Set the API URL using the `data-api-url` attribute:
+Set the API URL and global site ID using data attributes:
 
 ```html
-<script src="nanify.min.js" data-api-url="https://api.nanify.example.com"></script>
+<script src="nanify.min.js"
+        data-api-url="https://api.nanify.example.com"
+        data-site-id="your-site-id"></script>
 ```
 
 ### Module Configuration
@@ -129,6 +154,9 @@ init({
   // Base URL for the Nanify API
   apiUrl: 'https://api.nanify.example.com',
   
+  // Global site ID for all images
+  siteId: 'your-site-id',
+  
   // Enable debug logging
   debug: true
 });
@@ -139,6 +167,7 @@ init({
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `apiUrl` | string | `"http://localhost:3001"` | Base URL for the Nanify API |
+| `siteId` | string | `undefined` | Global site ID used for all images (can be overridden per image) |
 | `debug` | boolean | `false` | Enable console debug logging |
 
 ## Complete Example
@@ -155,10 +184,9 @@ init({
   <h1>Nanify Image Gallery</h1>
   
   <!-- Hero image with explicit prompt -->
-  <img 
-    mimetype="image/text-prompt"
+  <img
+    type="prompt"
     prompt="a majestic mountain landscape at sunrise"
-    site_id="demo123"
     namespace="gallery/hero"
     width="800"
     height="400"
@@ -166,33 +194,33 @@ init({
   />
   
   <!-- Image using alt text as prompt -->
-  <img 
-    mimetype="image/text-prompt"
+  <img
+    type="prompt"
     alt="a friendly robot waving hello"
-    site_id="demo123"
     width="300"
     height="300"
   />
   
   <!-- Image without caching -->
-  <img 
-    mimetype="image/text-prompt"
+  <img
+    type="prompt"
     prompt="random abstract art"
-    site_id="demo123"
     caching="false"
     width="400"
     height="400"
   />
   
-  <!-- Load Nanify library (must be at end of body or use defer) -->
-  <script src="https://cdn.example.com/nanify.min.js" data-api-url="https://api.nanify.example.com"></script>
+  <!-- Load Nanify library with global site_id (must be at end of body or use defer) -->
+  <script src="https://cdn.example.com/nanify.min.js"
+          data-api-url="https://api.nanify.example.com"
+          data-site-id="demo123"></script>
 </body>
 </html>
 ```
 
 ## How It Works
 
-1. **Page Load**: When the DOM is ready, Nanify scans the page for images with `mimetype="image/text-prompt"`
+1. **Page Load**: When the DOM is ready, Nanify scans the page for images with `type="prompt"` or `mimetype="image/text-prompt"`
 2. **Attribute Extraction**: For each matching image, it extracts the prompt, site_id, and other attributes
 3. **URL Construction**: Builds an API URL with all parameters, replacing spaces in prompts with underscores
 4. **Image Loading**: Sets the image's `src` to the API URL, which generates or retrieves the image

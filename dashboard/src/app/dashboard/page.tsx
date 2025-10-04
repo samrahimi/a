@@ -1,19 +1,60 @@
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { redirect } from 'next/navigation';
-import { getDashboardStats } from '@/lib/actions';
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
+import { getDashboardStats, getUserSites } from '@/lib/actions';
 import Link from 'next/link';
+import type { Site } from '@/types';
 
-export default async function DashboardPage() {
-  const session = await getServerSession(authOptions);
+export default function DashboardPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const [stats, setStats] = useState<any>(null);
+  const [firstSite, setFirstSite] = useState<Site | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [copySuccess, setCopySuccess] = useState('');
 
-  if (!session?.user) {
-    redirect('/login');
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/login');
+    } else if (status === 'authenticated' && session?.user) {
+      loadData();
+    }
+  }, [status, session]);
+
+  const loadData = async () => {
+    if (!session?.user) return;
+
+    const statsResult = await getDashboardStats(session.user.id);
+    const sitesResult = await getUserSites(session.user.id);
+
+    if (statsResult.success && statsResult.data) {
+      setStats(statsResult.data);
+    }
+
+    if (sitesResult.success && sitesResult.data && sitesResult.data.length > 0) {
+      setFirstSite(sitesResult.data[0]);
+    }
+
+    setIsLoading(false);
+  };
+
+  const handleCopy = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopySuccess('Copied!');
+    setTimeout(() => setCopySuccess(''), 2000);
+  };
+
+  if (status === 'loading' || isLoading) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="text-center">Loading...</div>
+      </div>
+    );
   }
 
-  const statsResult = await getDashboardStats(session.user.id);
-
-  if (!statsResult.success || !statsResult.data) {
+  if (!stats) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-red-50 p-4 rounded-md">
@@ -23,17 +64,20 @@ export default async function DashboardPage() {
     );
   }
 
-  const stats = statsResult.data;
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900">
-          Welcome, {session.user.email}
+          Welcome, {session?.user?.email}
         </h1>
         <p className="mt-2 text-gray-600">
           Manage your sites, images, and credits from this dashboard.
         </p>
+        {copySuccess && (
+          <div className="mt-2 text-sm text-green-600 font-medium">
+            {copySuccess}
+          </div>
+        )}
       </div>
 
       {/* Stats Grid */}
@@ -155,6 +199,63 @@ export default async function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Integration Code Snippets (if user has a site) */}
+      {firstSite && (
+        <div className="bg-white shadow rounded-lg mb-8">
+          <div className="px-4 py-5 sm:p-6">
+            <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">
+              🚀 Get Started - Integration Code
+            </h3>
+            <p className="text-sm text-gray-600 mb-4">
+              Copy and paste this code into your HTML to start generating AI images!
+            </p>
+
+            {/* Snippet 1: Library Import */}
+            <div className="mb-6">
+              <div className="flex items-center justify-between mb-2">
+                <h4 className="text-sm font-medium text-gray-700">1. Add to your HTML page</h4>
+                <button
+                  onClick={() => handleCopy(`<script src="https://cdn.nanify.io/nanify.min.js" data-site-id="${firstSite.site_id}"></script>`)}
+                  className="text-xs px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded border border-gray-300 cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre className="bg-gray-50 border border-gray-200 rounded-lg p-4 overflow-x-auto">
+                <code className="text-sm text-gray-800 font-mono">
+{`<script src="https://cdn.nanify.io/nanify.min.js" data-site-id="${firstSite.site_id}"></script>`}
+                </code>
+              </pre>
+            </div>
+
+            {/* Snippet 2: Sample Image Tag */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <h4 className="text-sm font-medium text-gray-700">2. Use AI images in your content</h4>
+                <button
+                  onClick={() => handleCopy(`<img type="prompt" prompt="a serene mountain landscape at sunset" alt="Mountain sunset" width="800" height="600" />`)}
+                  className="text-xs px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded border border-gray-300 cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre className="bg-gray-50 border border-gray-200 rounded-lg p-4 overflow-x-auto">
+                <code className="text-sm text-gray-800 font-mono">
+{`<img type="prompt" prompt="a serene mountain landscape at sunset"
+     alt="Mountain sunset" width="800" height="600" />`}
+                </code>
+              </pre>
+              <p className="mt-2 text-xs text-gray-500">
+                Your site ID is already configured - no need to add it to each image!
+                <Link href={`/sites/${firstSite.site_id}`} className="text-blue-600 hover:text-blue-500 ml-1">
+                  Manage site settings →
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Quick Actions */}
       <div className="bg-white shadow rounded-lg mb-8">

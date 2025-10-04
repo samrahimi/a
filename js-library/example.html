@@ -70,8 +70,9 @@
   <h1>🎨 Nanify JS Library - Example Page</h1>
   
   <div class="note">
-    <strong>⚠️ Important:</strong> This example page demonstrates the Nanify library. 
+    <strong>⚠️ Important:</strong> This example page demonstrates the Nanify library.
     Images will be loaded from the API specified in the script tag's <code>data-api-url</code> attribute.
+    The <code>data-site-id</code> attribute sets the site ID globally for all images.
     Make sure the API server is running before testing.
   </div>
 
@@ -80,31 +81,35 @@
     When this page loads, the Nanify library will:
   </p>
   <ol>
+    <li>Read the global <code>site_id</code> from the script tag's <code>data-site-id</code> attribute</li>
     <li>Find all <code>&lt;img&gt;</code> tags with <code>mimetype="image/text-prompt"</code></li>
     <li>Extract the prompt from either the <code>prompt</code> attribute or <code>alt</code> text</li>
-    <li>Build API URLs with proper query parameters</li>
+    <li>Build API URLs with proper query parameters (using the global site ID)</li>
     <li>Set the image source to trigger AI image generation</li>
     <li>Show grey placeholders for images without valid prompts</li>
   </ol>
 
-  <h2>✅ Example 1: Basic Image with Explicit Prompt</h2>
+  <div class="note" style="background-color: #d4edda; border-color: #c3e6cb;">
+    <strong>✨ New Feature:</strong> You no longer need to add <code>site_id</code> to each image tag!
+    Set it once in the script tag using <code>data-site-id="your-site-id"</code> and all images will use it automatically.
+  </div>
+
+  <h2>✅ Example 1: Basic Image with Prompt (No site_id needed!)</h2>
   <div class="image-container">
-    <h3>A standard image with a prompt attribute</h3>
+    <h3>A standard image with just a prompt - site_id comes from the script tag</h3>
     <div class="code">
-&lt;img 
-  mimetype="image/text-prompt" 
-  prompt="a cute orange cat playing with a ball of yarn" 
-  site_id="demo123" 
-  width="400" 
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="a cute orange cat playing with a ball of yarn"
+  width="400"
   height="400"
   alt="Cute cat with yarn"
 /&gt;
     </div>
-    <img 
-      mimetype="image/text-prompt" 
-      prompt="a cute orange cat playing with a ball of yarn" 
-      site_id="demo123" 
-      width="400" 
+    <img
+      mimetype="image/text-prompt"
+      prompt="a cute orange cat playing with a ball of yarn"
+      width="400"
       height="400"
       alt="Cute cat with yarn"
     />
@@ -112,21 +117,19 @@
 
   <h2>✅ Example 2: Using Alt Text as Prompt Fallback</h2>
   <div class="image-container">
-    <h3>No prompt attribute - will use alt text instead</h3>
+    <h3>No prompt attribute - will use alt text instead, still no site_id needed</h3>
     <div class="code">
-&lt;img 
-  mimetype="image/text-prompt" 
-  alt="a beautiful sunset over mountains with purple and orange sky" 
-  site_id="demo123" 
-  width="500" 
+&lt;img
+  mimetype="image/text-prompt"
+  alt="a beautiful sunset over mountains with purple and orange sky"
+  width="500"
   height="300"
 /&gt;
     </div>
-    <img 
-      mimetype="image/text-prompt" 
-      alt="a beautiful sunset over mountains with purple and orange sky" 
-      site_id="demo123" 
-      width="500" 
+    <img
+      mimetype="image/text-prompt"
+      alt="a beautiful sunset over mountains with purple and orange sky"
+      width="500"
       height="300"
     />
   </div>
@@ -135,17 +138,15 @@
   <div class="image-container">
     <h3>Neither prompt nor alt provided - will show grey placeholder</h3>
     <div class="code">
-&lt;img 
-  mimetype="image/text-prompt" 
-  site_id="demo123" 
-  width="300" 
+&lt;img
+  mimetype="image/text-prompt"
+  width="300"
   height="300"
 /&gt;
     </div>
-    <img 
-      mimetype="image/text-prompt" 
-      site_id="demo123" 
-      width="300" 
+    <img
+      mimetype="image/text-prompt"
+      width="300"
       height="300"
     />
     <p style="color: #888; font-style: italic;">
@@ -157,22 +158,20 @@
   <div class="image-container">
     <h3>Images can be organized with namespaces</h3>
     <div class="code">
-&lt;img 
-  mimetype="image/text-prompt" 
-  prompt="modern minimalist office workspace with plants" 
-  site_id="demo123" 
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="modern minimalist office workspace with plants"
   namespace="homepage/hero"
-  width="600" 
+  width="600"
   height="400"
   alt="Office workspace"
 /&gt;
     </div>
-    <img 
-      mimetype="image/text-prompt" 
-      prompt="modern minimalist office workspace with plants" 
-      site_id="demo123" 
+    <img
+      mimetype="image/text-prompt"
+      prompt="modern minimalist office workspace with plants"
       namespace="homepage/hero"
-      width="600" 
+      width="600"
       height="400"
       alt="Office workspace"
     />
@@ -182,22 +181,20 @@
   <div class="image-container">
     <h3>Dynamic content with caching disabled</h3>
     <div class="code">
-&lt;img 
-  mimetype="image/text-prompt" 
-  prompt="abstract colorful geometric pattern" 
-  site_id="demo123" 
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="abstract colorful geometric pattern"
   caching="false"
-  width="350" 
+  width="350"
   height="350"
   alt="Abstract pattern"
 /&gt;
     </div>
-    <img 
-      mimetype="image/text-prompt" 
-      prompt="abstract colorful geometric pattern" 
-      site_id="demo123" 
+    <img
+      mimetype="image/text-prompt"
+      prompt="abstract colorful geometric pattern"
       caching="false"
-      width="350" 
+      width="350"
       height="350"
       alt="Abstract pattern"
     />
@@ -210,11 +207,10 @@
   <div class="gallery">
     <div class="image-container">
       <h3>Small Square (200x200)</h3>
-      <img 
-        mimetype="image/text-prompt" 
-        prompt="a red apple on a white background" 
-        site_id="demo123" 
-        width="200" 
+      <img
+        mimetype="image/text-prompt"
+        prompt="a red apple on a white background"
+        width="200"
         height="200"
         alt="Red apple"
       />
@@ -222,11 +218,10 @@
     
     <div class="image-container">
       <h3>Medium Rectangle (300x200)</h3>
-      <img 
-        mimetype="image/text-prompt" 
-        prompt="a blue butterfly on a flower" 
-        site_id="demo123" 
-        width="300" 
+      <img
+        mimetype="image/text-prompt"
+        prompt="a blue butterfly on a flower"
+        width="300"
         height="200"
         alt="Blue butterfly"
       />
@@ -234,11 +229,10 @@
     
     <div class="image-container">
       <h3>Wide Banner (400x150)</h3>
-      <img 
-        mimetype="image/text-prompt" 
-        prompt="panoramic view of a beach with palm trees" 
-        site_id="demo123" 
-        width="400" 
+      <img
+        mimetype="image/text-prompt"
+        prompt="panoramic view of a beach with palm trees"
+        width="400"
         height="150"
         alt="Beach panorama"
       />
@@ -249,27 +243,75 @@
   <div class="image-container">
     <h3>Using all available attributes together</h3>
     <div class="code">
-&lt;img 
-  mimetype="image/text-prompt" 
-  prompt="futuristic cityscape at night with neon lights" 
-  site_id="demo123" 
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="futuristic cityscape at night with neon lights"
   namespace="gallery/scifi"
-  width="700" 
+  width="700"
   height="400"
   caching="true"
   alt="Futuristic city"
 /&gt;
     </div>
-    <img 
-      mimetype="image/text-prompt" 
-      prompt="futuristic cityscape at night with neon lights" 
-      site_id="demo123" 
+    <img
+      mimetype="image/text-prompt"
+      prompt="futuristic cityscape at night with neon lights"
       namespace="gallery/scifi"
-      width="700" 
+      width="700"
       height="400"
       caching="true"
       alt="Futuristic city"
     />
+  </div>
+
+  <h2>🎯 Example 8: Shorter Syntax with type="prompt"</h2>
+  <div class="image-container">
+    <h3>You can also use the shorter type="prompt" syntax instead of mimetype="image/text-prompt"</h3>
+    <div class="code">
+&lt;img
+  type="prompt"
+  prompt="a cozy coffee shop with warm lighting and plants"
+  width="600"
+  height="400"
+  alt="Cozy coffee shop"
+/&gt;
+    </div>
+    <img
+      type="prompt"
+      prompt="a cozy coffee shop with warm lighting and plants"
+      width="600"
+      height="400"
+      alt="Cozy coffee shop"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ Both type="prompt" and mimetype="image/text-prompt" work identically
+    </p>
+  </div>
+
+  <h2>🔀 Example 9: Override Global site_id (if needed)</h2>
+  <div class="image-container">
+    <h3>You can still override the global site_id per image if needed</h3>
+    <div class="code">
+&lt;img
+  type="prompt"
+  prompt="a vintage typewriter on a wooden desk"
+  site_id="different-site-id"
+  width="500"
+  height="400"
+  alt="Vintage typewriter"
+/&gt;
+    </div>
+    <img
+      type="prompt"
+      prompt="a vintage typewriter on a wooden desk"
+      site_id="different-site-id"
+      width="500"
+      height="400"
+      alt="Vintage typewriter"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ This image uses a different site_id that overrides the global one
+    </p>
   </div>
 
   <h2>📋 Testing Checklist</h2>
@@ -278,16 +320,19 @@
     <ul>
       <li>✓ Images 1, 2, 4-7 should show API-generated images (or loading state)</li>
       <li>✓ Image 3 should show a grey placeholder (no prompt provided)</li>
-      <li>✓ Check browser console for Nanify debug messages</li>
-      <li>✓ Inspect Network tab to see API requests being made</li>
+      <li>✓ Image 8 uses the shorter type="prompt" syntax and works identically</li>
+      <li>✓ Image 9 should use a different site_id (check network request)</li>
+      <li>✓ Check browser console for Nanify debug messages about global site_id</li>
+      <li>✓ Inspect Network tab to see API requests being made with the correct site_id</li>
       <li>✓ Verify URL parameters are correctly formatted</li>
-      <li>✓ The <code>mimetype</code> attribute should be removed after processing</li>
+      <li>✓ The <code>mimetype</code> or <code>type</code> attribute should be removed after processing</li>
+      <li>✓ No <code>site_id</code> attribute needed on most images!</li>
     </ul>
   </div>
 
-  <!-- Load the Nanify library - adjust the path and API URL as needed -->
+  <!-- Load the Nanify library with global site_id configuration -->
   <!-- For local testing, use the built version from dist/ -->
-  <script src="dist/nanify.js" data-api-url="http://localhost:3001"></script>
+  <script src="dist/nanify.js" data-api-url="http://localhost:3001" data-site-id="demo123"></script>
   
   <!-- Alternative: Use the minified version -->
   <!-- <script src="dist/nanify.min.js" data-api-url="http://localhost:3001"></script> -->

@@ -42,6 +42,63 @@ async function getPricingConfig() {
   return pricingConfig;
 }
 
+// Word lists for generating random site IDs
+const adjectives = [
+  'happy', 'clever', 'bright', 'swift', 'quiet', 'noble', 'calm', 'brave',
+  'wise', 'bold', 'gentle', 'kind', 'loyal', 'proud', 'quick', 'sharp',
+  'smooth', 'strong', 'warm', 'cool', 'fresh', 'grand', 'light', 'pure',
+  'royal', 'silent', 'solar', 'stellar', 'cosmic', 'mystic', 'magic',
+  'azure', 'crimson', 'golden', 'silver', 'crystal', 'diamond', 'emerald',
+  'amber', 'jade', 'pearl', 'ruby', 'topaz', 'violet', 'indigo', 'scarlet'
+];
+
+const nouns = [
+  'falcon', 'eagle', 'tiger', 'lion', 'wolf', 'bear', 'fox', 'hawk',
+  'dragon', 'phoenix', 'raven', 'owl', 'lynx', 'panther', 'cobra', 'viper',
+  'storm', 'thunder', 'lightning', 'wind', 'wave', 'river', 'ocean', 'mountain',
+  'forest', 'valley', 'meadow', 'garden', 'sunset', 'dawn', 'star', 'moon',
+  'sun', 'comet', 'nova', 'nebula', 'galaxy', 'planet', 'meteor', 'cosmos',
+  'vector', 'matrix', 'cipher', 'prism', 'nexus', 'vertex', 'apex', 'zenith'
+];
+
+/**
+ * Generate a random two-word site ID
+ */
+function generateSiteId(): string {
+  const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+  const noun = nouns[Math.floor(Math.random() * nouns.length)];
+  return `${adjective}-${noun}`;
+}
+
+/**
+ * Generate a unique site ID that doesn't exist in the database
+ */
+async function generateUniqueSiteId(): Promise<string> {
+  let attempts = 0;
+  const maxAttempts = 10;
+  
+  while (attempts < maxAttempts) {
+    const siteId = generateSiteId();
+    
+    // Check if it exists
+    const existing = await query<Site>(
+      'SELECT id FROM sites WHERE site_id = $1',
+      [siteId]
+    );
+    
+    if (existing.rows.length === 0) {
+      return siteId;
+    }
+    
+    attempts++;
+  }
+  
+  // Fallback: add a random number
+  const siteId = generateSiteId();
+  const randomNum = Math.floor(Math.random() * 1000);
+  return `${siteId}-${randomNum}`;
+}
+
 // ============================================
 // Authentication Actions
 // ============================================
@@ -88,6 +145,19 @@ export async function signupUser(
     );
 
     const user = result.rows[0];
+
+    // Auto-create first site for the user
+    try {
+      const siteId = await generateUniqueSiteId();
+      await query(
+        `INSERT INTO sites (user_id, site_id, origin_whitelist)
+         VALUES ($1, $2, $3)`,
+        [user.id, siteId, '*'] // Allow all origins by default
+      );
+    } catch (siteError) {
+      console.error('Error creating initial site:', siteError);
+      // Don't fail signup if site creation fails
+    }
 
     return { success: true, data: user };
   } catch (error) {

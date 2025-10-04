@@ -1,7 +1,7 @@
 /**
  * Nanify - Frontend library for transforming declarative image tags into AI-generated images
- * 
- * This library automatically processes <img> tags with mimetype="image/text-prompt"
+ *
+ * This library automatically processes <img> tags with mimetype="image/text-prompt" or type="prompt"
  * and transforms them into API calls to generate images from text prompts.
  */
 
@@ -11,6 +11,8 @@
 export interface NanifyConfig {
   /** Base URL for the Nanify API. Defaults to http://localhost:3001 */
   apiUrl?: string;
+  /** Global site ID to use for all images (can be overridden per image) */
+  siteId?: string;
   /** Whether to enable debug logging */
   debug?: boolean;
 }
@@ -31,15 +33,16 @@ interface ImageAttributes {
 /**
  * Default configuration
  */
-const DEFAULT_CONFIG: Required<NanifyConfig> = {
+const DEFAULT_CONFIG: NanifyConfig & { apiUrl: string; debug: boolean } = {
   apiUrl: 'http://localhost:3001',
   debug: false,
+  siteId: undefined,
 };
 
 /**
  * Global configuration
  */
-let config: Required<NanifyConfig> = { ...DEFAULT_CONFIG };
+let config: NanifyConfig & { apiUrl: string; debug: boolean } = { ...DEFAULT_CONFIG };
 
 /**
  * Grey placeholder SVG for images without prompts
@@ -87,9 +90,10 @@ function buildApiUrl(prompt: string, attrs: ImageAttributes): string {
   const normalizedPrompt = prompt.replace(/\s+/g, '_');
   params.set('prompt', normalizedPrompt);
   
-  // Add required site_id
-  if (attrs.site_id) {
-    params.set('site_id', attrs.site_id);
+  // Add required site_id (use global config if not specified on image)
+  const siteId = attrs.site_id || config.siteId;
+  if (siteId) {
+    params.set('site_id', siteId);
   }
   
   // Add optional parameters
@@ -129,9 +133,10 @@ function processImage(img: HTMLImageElement): void {
       return;
     }
     
-    // Check for required site_id
-    if (!attrs.site_id) {
-      warn('Missing required site_id attribute, using placeholder');
+    // Check for required site_id (from attribute or global config)
+    const siteId = attrs.site_id || config.siteId;
+    if (!siteId) {
+      warn('Missing required site_id (not set globally or on image), using placeholder');
       img.src = GREY_PLACEHOLDER;
       return;
     }
@@ -146,8 +151,9 @@ function processImage(img: HTMLImageElement): void {
       img.alt = attrs.prompt;
     }
     
-    // Optionally remove the mimetype attribute for cleanup
+    // Optionally remove the mimetype or type attribute for cleanup
     img.removeAttribute('mimetype');
+    img.removeAttribute('type');
     
     debugLog('Successfully processed image with prompt:', promptText);
   } catch (error) {
@@ -157,10 +163,10 @@ function processImage(img: HTMLImageElement): void {
 }
 
 /**
- * Process all images with mimetype="image/text-prompt"
+ * Process all images with mimetype="image/text-prompt" or type="prompt"
  */
 function processAllImages(): void {
-  const images = document.querySelectorAll('img[mimetype="image/text-prompt"]');
+  const images = document.querySelectorAll('img[mimetype="image/text-prompt"], img[type="prompt"]');
   debugLog(`Found ${images.length} image(s) to process`);
   
   images.forEach((img) => {
@@ -179,14 +185,23 @@ export function init(userConfig?: NanifyConfig): void {
     config = { ...config, ...userConfig };
   }
   
-  // If no user config provided, check for data-api-url on script tag
-  if (!userConfig?.apiUrl) {
-    const scriptTag = document.querySelector('script[data-api-url]');
+  // If no user config provided, check for data attributes on script tag
+  if (!userConfig?.apiUrl || !userConfig?.siteId) {
+    const scriptTag = document.querySelector('script[data-api-url], script[data-site-id]');
     if (scriptTag) {
-      const apiUrl = scriptTag.getAttribute('data-api-url');
-      if (apiUrl) {
-        config.apiUrl = apiUrl;
-        debugLog('Using API URL from script tag:', apiUrl);
+      if (!userConfig?.apiUrl) {
+        const apiUrl = scriptTag.getAttribute('data-api-url');
+        if (apiUrl) {
+          config.apiUrl = apiUrl;
+          debugLog('Using API URL from script tag:', apiUrl);
+        }
+      }
+      if (!userConfig?.siteId) {
+        const siteId = scriptTag.getAttribute('data-site-id');
+        if (siteId) {
+          config.siteId = siteId;
+          debugLog('Using site ID from script tag:', siteId);
+        }
       }
     }
   }
