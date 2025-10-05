@@ -203,7 +203,7 @@
 <body>
     <div class="container">
         <h1>Nanify.js Browser Test Page</h1>
-        <p class="subtitle">Comprehensive testing of the Nanify frontend library</p>
+        <p class="subtitle">Comprehensive testing of the Nanify frontend library. Using site ID <b>hamsters-dot-com</b></p>
 
         <!-- Status Panel -->
         <div class="status-panel">
@@ -236,13 +236,13 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a cute cat sitting on a windowsill" 
-                         site_id="test_site"
+                         
                          alt="Fallback: A cute cat">
                     <div class="image-card-info">
                         <div class="image-card-title">Cute Cat</div>
                         <div class="image-card-details">
                             Prompt: "a cute cat sitting on a windowsill"<br>
-                            Site ID: test_site
+                            
                         </div>
                     </div>
                 </div>
@@ -250,13 +250,13 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a beautiful sunset over mountains" 
-                         site_id="test_site"
+                         
                          alt="Fallback: Sunset">
                     <div class="image-card-info">
                         <div class="image-card-title">Mountain Sunset</div>
                         <div class="image-card-details">
                             Prompt: "a beautiful sunset over mountains"<br>
-                            Site ID: test_site
+                            
                         </div>
                     </div>
                 </div>
@@ -264,13 +264,13 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a robot playing chess" 
-                         site_id="test_site"
+                         
                          alt="Fallback: Robot">
                     <div class="image-card-info">
                         <div class="image-card-title">Robot Playing Chess</div>
                         <div class="image-card-details">
                             Prompt: "a robot playing chess"<br>
-                            Site ID: test_site
+                            
                         </div>
                     </div>
                 </div>
@@ -285,7 +285,7 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          alt="a last supper scene where everyone is a hamster including jesus" 
-                         site_id="test_site">
+                         >
                     <div class="image-card-info">
                         <div class="image-card-title">Using Alt Text</div>
                         <div class="image-card-details">
@@ -304,7 +304,7 @@
             <div class="image-grid">
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
-                         site_id="test_site">
+                         >
                     <div class="image-card-info">
                         <div class="image-card-title">No Prompt/Alt</div>
                         <div class="image-card-details">
@@ -324,7 +324,7 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a futuristic city at night" 
-                         site_id="test_site"
+                         
                          width="400"
                          height="300"
                          alt="Futuristic city">
@@ -340,7 +340,7 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a serene lake reflection" 
-                         site_id="test_site"
+                         
                          width="800"
                          height="600"
                          alt="Lake reflection">
@@ -363,7 +363,7 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="colorful flowers in a garden" 
-                         site_id="test_site"
+                         
                          namespace="nature"
                          alt="Garden flowers">
                     <div class="image-card-info">
@@ -385,7 +385,7 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a cute cat sitting on a windowsill" 
-                         site_id="test_site"
+                         
                          caching="true"
                          alt="Cached cat">
                     <div class="image-card-info">
@@ -400,7 +400,7 @@
                 <div class="image-card">
                     <img mimetype="image/text-prompt" 
                          prompt="a cute cat sitting on a windowsill" 
-                         site_id="test_site"
+                         
                          caching="true"
                          alt="Cached cat again">
                     <div class="image-card-info">
@@ -439,7 +439,7 @@
     </div>
 
     <!-- Load Nanify Library -->
-    <script src="nanify.js"></script>
+    <script src="nanify.min.js" data-site-id="hamsters-dot-com"></script>
     <script>
         // Track statistics
         let stats = {

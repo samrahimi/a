@@ -14,7 +14,7 @@
     "test": "yarn ts-node --project tests/tsconfig.json tests/run-all-tests.ts",
     "dev:api": "cd api && yarn dev",
     "dev:dashboard": "cd dashboard && yarn dev",
-    "dev": "concurrently \"yarn dev:api\" \"yarn dev:dashboard\"",
+    "dev:examples" : "cd js-library && http-server .",
     "build:api": "cd api && yarn build",
     "build:dashboard": "cd dashboard && yarn build",
     "build:library": "cd js-library && yarn build",

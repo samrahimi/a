@@ -41,6 +41,8 @@
       margin: 10px 0;
       border: 1px solid #ddd;
       border-radius: 4px;
+      max-width: 100%;
+      height: auto;
     }
     .code {
       background-color: #f8f9fa;
@@ -101,16 +103,12 @@
 &lt;img
   mimetype="image/text-prompt"
   prompt="a cute orange cat playing with a ball of yarn"
-  width="400"
-  height="400"
   alt="Cute cat with yarn"
 /&gt;
     </div>
     <img
       mimetype="image/text-prompt"
       prompt="a cute orange cat playing with a ball of yarn"
-      width="400"
-      height="400"
       alt="Cute cat with yarn"
     />
   </div>
@@ -122,15 +120,11 @@
 &lt;img
   mimetype="image/text-prompt"
   alt="a beautiful sunset over mountains with purple and orange sky"
-  width="500"
-  height="300"
 /&gt;
     </div>
     <img
       mimetype="image/text-prompt"
       alt="a beautiful sunset over mountains with purple and orange sky"
-      width="500"
-      height="300"
     />
   </div>
 
@@ -140,14 +134,10 @@
     <div class="code">
 &lt;img
   mimetype="image/text-prompt"
-  width="300"
-  height="300"
 /&gt;
     </div>
     <img
       mimetype="image/text-prompt"
-      width="300"
-      height="300"
     />
     <p style="color: #888; font-style: italic;">
       ↑ This should display as a grey placeholder since no prompt was provided
@@ -162,8 +152,6 @@
   mimetype="image/text-prompt"
   prompt="modern minimalist office workspace with plants"
   namespace="homepage/hero"
-  width="600"
-  height="400"
   alt="Office workspace"
 /&gt;
     </div>
@@ -171,8 +159,6 @@
       mimetype="image/text-prompt"
       prompt="modern minimalist office workspace with plants"
       namespace="homepage/hero"
-      width="600"
-      height="400"
       alt="Office workspace"
     />
   </div>
@@ -185,8 +171,6 @@
   mimetype="image/text-prompt"
   prompt="abstract colorful geometric pattern"
   caching="false"
-  width="350"
-  height="350"
   alt="Abstract pattern"
 /&gt;
     </div>
@@ -194,8 +178,6 @@
       mimetype="image/text-prompt"
       prompt="abstract colorful geometric pattern"
       caching="false"
-      width="350"
-      height="350"
       alt="Abstract pattern"
     />
     <p style="color: #888; font-style: italic;">
@@ -210,8 +192,6 @@
       <img
         mimetype="image/text-prompt"
         prompt="a red apple on a white background"
-        width="200"
-        height="200"
         alt="Red apple"
       />
     </div>
@@ -221,8 +201,6 @@
       <img
         mimetype="image/text-prompt"
         prompt="a blue butterfly on a flower"
-        width="300"
-        height="200"
         alt="Blue butterfly"
       />
     </div>
@@ -232,8 +210,6 @@
       <img
         mimetype="image/text-prompt"
         prompt="panoramic view of a beach with palm trees"
-        width="400"
-        height="150"
         alt="Beach panorama"
       />
     </div>
@@ -247,8 +223,6 @@
   mimetype="image/text-prompt"
   prompt="futuristic cityscape at night with neon lights"
   namespace="gallery/scifi"
-  width="700"
-  height="400"
   caching="true"
   alt="Futuristic city"
 /&gt;
@@ -257,8 +231,6 @@
       mimetype="image/text-prompt"
       prompt="futuristic cityscape at night with neon lights"
       namespace="gallery/scifi"
-      width="700"
-      height="400"
       caching="true"
       alt="Futuristic city"
     />
@@ -271,16 +243,12 @@
 &lt;img
   type="prompt"
   prompt="a cozy coffee shop with warm lighting and plants"
-  width="600"
-  height="400"
   alt="Cozy coffee shop"
 /&gt;
     </div>
     <img
       type="prompt"
       prompt="a cozy coffee shop with warm lighting and plants"
-      width="600"
-      height="400"
       alt="Cozy coffee shop"
     />
     <p style="color: #888; font-style: italic;">
@@ -296,8 +264,6 @@
   type="prompt"
   prompt="a vintage typewriter on a wooden desk"
   site_id="different-site-id"
-  width="500"
-  height="400"
   alt="Vintage typewriter"
 /&gt;
     </div>
@@ -305,8 +271,6 @@
       type="prompt"
       prompt="a vintage typewriter on a wooden desk"
       site_id="different-site-id"
-      width="500"
-      height="400"
       alt="Vintage typewriter"
     />
     <p style="color: #888; font-style: italic;">
@@ -332,7 +296,7 @@
 
   <!-- Load the Nanify library with global site_id configuration -->
   <!-- For local testing, use the built version from dist/ -->
-  <script src="dist/nanify.js" data-api-url="http://localhost:3001" data-site-id="demo123"></script>
+  <script src="dist/nanify.js" data-api-url="http://localhost:3001" data-site-id="hamsters-dot-com"></script>
   
   <!-- Alternative: Use the minified version -->
   <!-- <script src="dist/nanify.min.js" data-api-url="http://localhost:3001"></script> -->

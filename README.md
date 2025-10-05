@@ -114,7 +114,7 @@ nanify-imaging/
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/nanify-imaging.git
+git clone https://github.com/samrahimi/a.git
 cd nanify-imaging
 
 # Install dependencies
@@ -130,133 +130,14 @@ cp dashboard/.env.example dashboard/.env
 yarn migrate
 
 # Start development servers
-yarn dev
+yarn dev:dashboard && yarn dev:api
 ```
 
-The API will be available at `http://localhost:3001` and the dashboard at `http://localhost:3000`.
+The API will be available at `http://localhost:3001` and the dashboard UI on `http://localhost:3000` by default.
 
 **For detailed setup instructions, see [GETTING_STARTED.md](GETTING_STARTED.md)**
 
-## 💻 Usage Example
 
-### HTML with Data Attributes
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Nanify Example</title>
-</head>
-<body>
-    <!-- Declarative image generation -->
-    <img 
-        data-nanify
-        data-api-key="your_api_key"
-        data-namespace="blog"
-        data-prompt="A serene mountain landscape at sunset"
-        data-width="512"
-        data-height="512"
-        alt="Mountain landscape"
-    />
-    
-    <!-- Include Nanify library -->
-    <script src="http://localhost:3001/nanify.js"></script>
-    <script>
-        Nanify.init();
-    </script>
-</body>
-</html>
-```
-
-### Direct API Call
-
-```bash
-curl -X POST http://localhost:3001/image \
-  -H "Content-Type: application/json" \
-  -d '{
-    "api_key": "your_api_key",
-    "namespace": "blog",
-    "prompt": "A peaceful garden with flowers",
-    "width": 512,
-    "height": 512
-  }'
-```
-
-### JavaScript Library
-
-```javascript
-Nanify.init({
-    apiKey: 'your_api_key',
-    apiUrl: 'http://localhost:3001'
-});
-
-Nanify.generate({
-    prompt: 'A futuristic city skyline',
-    namespace: 'blog',
-    width: 512,
-    height: 512
-}).then(result => {
-    console.log('Image URL:', result.url);
-});
-```
-
-**For more examples, see [EXAMPLES.md](EXAMPLES.md)**
-
-## 📚 Documentation
-
-- **[Getting Started Guide](GETTING_STARTED.md)** - Complete setup instructions
-- **[API Documentation](api/API.md)** - Endpoint reference and examples
-- **[Deployment Guide](DEPLOYMENT.md)** - Production deployment instructions
-- **[Usage Examples](EXAMPLES.md)** - Real-world code examples
-- **[Project Summary](PROJECT_SUMMARY.md)** - What was built and why
-- **[Testing Guide](tests/README.md)** - How to run tests
-- **[Architecture Details](PROJECT.md)** - In-depth technical documentation
-
-## 🛠️ Technology Stack
-
-### Backend
-- **Runtime:** Node.js 18+
-- **Framework:** Express.js
-- **Language:** TypeScript
-- **Database:** PostgreSQL with pg driver
-- **Authentication:** bcrypt for password hashing
-- **AI Integration:** Google Gemini AI API
-- **Payments:** Stripe
-
-### Frontend (Dashboard)
-- **Framework:** Next.js 14 (App Router)
-- **Language:** TypeScript
-- **UI:** React Server & Client Components
-- **Styling:** Tailwind CSS
-- **Authentication:** NextAuth.js
-- **State Management:** React hooks & Server Actions
-
-### JavaScript Library
-- **Language:** TypeScript/JavaScript (ES6+)
-- **Build Tool:** Rollup
-- **Distribution:** npm registry
-
-### Infrastructure
-- **Database:** Managed PostgreSQL (Supabase/Neon/Railway)
-- **API Hosting:** Railway/Render/Vercel
-- **Dashboard Hosting:** Vercel
-- **Monitoring:** Sentry (optional)
-
-## 🧪 Testing
-
-```bash
-# Run all tests
-yarn test
-
-# Run API integration tests
-yarn workspace api test
-
-# Run browser tests
-yarn workspace tests test:browser
-
-# Set up test database
-yarn setup-test
-```
 
 ## 📦 Available Scripts
 
@@ -364,7 +245,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📧 Support
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/nanify-imaging/issues)
+- **Issues:** [GitHub Issues](https://github.com/samrahimi/a/issues)
 - **Email:** support@nanify.io
 - **Documentation:** [Full documentation](./PROJECT.md)
 

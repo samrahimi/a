@@ -53,6 +53,8 @@ sudo systemctl start postgresql
 Download and install from [PostgreSQL official site](https://www.postgresql.org/download/windows/)
 
 #### Create Database
+Note: if using a hosted postgres in the cloud such as Supabase or Neon, you should create the database in their gui or using the CLI for that cloud provider. As long as it has username/password authentication and is accessible over the internet thru a connection string, it will work
+
 
 ```bash
 # Access PostgreSQL
@@ -144,7 +146,7 @@ cp .env.example .env
 Edit [`tests/.env`](tests/.env:1):
 
 ```bash
-# Test Database (use separate database for testing)
+# Database, can be any postgres db connection string, including supabase
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/nanify_imaging_test
 
 # Gemini AI (same as production)
@@ -288,64 +290,323 @@ Create a test HTML file:
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Nanify Test</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nanify JS Library - Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #555;
+      margin-top: 40px;
+      padding: 10px;
+      background-color: #e9ecef;
+      border-left: 4px solid #007bff;
+    }
+    .image-container {
+      margin: 20px 0;
+      padding: 15px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .image-container h3 {
+      margin-top: 0;
+      color: #666;
+      font-size: 16px;
+    }
+    .image-container img {
+      display: block;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      max-width: 100%;
+      height: auto;
+    }
+    .code {
+      background-color: #f8f9fa;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .note {
+      background-color: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+  </style>
 </head>
 <body>
-    <h1>Nanify Image Test</h1>
-    
-    <!-- Declarative image tag -->
-    <img 
-        data-nanify
-        data-api-key="your_api_key_here"
-        data-namespace="blog"
-        data-prompt="A serene mountain landscape at sunset"
-        alt="Mountain landscape"
+  <h1>🎨 Nanify JS Library - Example Page</h1>
+  
+  <div class="note">
+    <strong>⚠️ Important:</strong> This example page demonstrates the Nanify library.
+    Images will be loaded from the API specified in the script tag's <code>data-api-url</code> attribute.
+    The <code>data-site-id</code> attribute sets the site ID globally for all images.
+    Make sure the API server is running before testing.
+  </div>
+
+  <h2>📝 What to Expect</h2>
+  <p>
+    When this page loads, the Nanify library will:
+  </p>
+  <ol>
+    <li>Read the global <code>site_id</code> from the script tag's <code>data-site-id</code> attribute</li>
+    <li>Find all <code>&lt;img&gt;</code> tags with <code>mimetype="image/text-prompt"</code></li>
+    <li>Extract the prompt from either the <code>prompt</code> attribute or <code>alt</code> text</li>
+    <li>Build API URLs with proper query parameters (using the global site ID)</li>
+    <li>Set the image source to trigger AI image generation</li>
+    <li>Show grey placeholders for images without valid prompts</li>
+  </ol>
+
+  <div class="note" style="background-color: #d4edda; border-color: #c3e6cb;">
+    <strong>✨ New Feature:</strong> You no longer need to add <code>site_id</code> to each image tag!
+    Set it once in the script tag using <code>data-site-id="your-site-id"</code> and all images will use it automatically.
+  </div>
+
+  <h2>✅ Example 1: Basic Image with Prompt (No site_id needed!)</h2>
+  <div class="image-container">
+    <h3>A standard image with just a prompt - site_id comes from the script tag</h3>
+    <div class="code">
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="a cute orange cat playing with a ball of yarn"
+  alt="Cute cat with yarn"
+/&gt;
+    </div>
+    <img
+      mimetype="image/text-prompt"
+      prompt="a cute orange cat playing with a ball of yarn"
+      alt="Cute cat with yarn"
     />
+  </div>
+
+  <h2>✅ Example 2: Using Alt Text as Prompt Fallback</h2>
+  <div class="image-container">
+    <h3>No prompt attribute - will use alt text instead, still no site_id needed</h3>
+    <div class="code">
+&lt;img
+  mimetype="image/text-prompt"
+  alt="a beautiful sunset over mountains with purple and orange sky"
+/&gt;
+    </div>
+    <img
+      mimetype="image/text-prompt"
+      alt="a beautiful sunset over mountains with purple and orange sky"
+    />
+  </div>
+
+  <h2>❌ Example 3: Missing Prompt and Alt (Grey Placeholder)</h2>
+  <div class="image-container">
+    <h3>Neither prompt nor alt provided - will show grey placeholder</h3>
+    <div class="code">
+&lt;img
+  mimetype="image/text-prompt"
+/&gt;
+    </div>
+    <img
+      mimetype="image/text-prompt"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ This should display as a grey placeholder since no prompt was provided
+    </p>
+  </div>
+
+  <h2>📁 Example 4: Using Namespace for Organization</h2>
+  <div class="image-container">
+    <h3>Images can be organized with namespaces</h3>
+    <div class="code">
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="modern minimalist office workspace with plants"
+  namespace="homepage/hero"
+  alt="Office workspace"
+/&gt;
+    </div>
+    <img
+      mimetype="image/text-prompt"
+      prompt="modern minimalist office workspace with plants"
+      namespace="homepage/hero"
+      alt="Office workspace"
+    />
+  </div>
+
+  <h2>🔄 Example 5: Disabling Cache</h2>
+  <div class="image-container">
+    <h3>Dynamic content with caching disabled</h3>
+    <div class="code">
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="abstract colorful geometric pattern"
+  caching="false"
+  alt="Abstract pattern"
+/&gt;
+    </div>
+    <img
+      mimetype="image/text-prompt"
+      prompt="abstract colorful geometric pattern"
+      caching="false"
+      alt="Abstract pattern"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ This image has caching disabled (caching="false")
+    </p>
+  </div>
+
+  <h2>🖼️ Example 6: Gallery with Different Sizes</h2>
+  <div class="gallery">
+    <div class="image-container">
+      <h3>Small Square (200x200)</h3>
+      <img
+        mimetype="image/text-prompt"
+        prompt="a red apple on a white background"
+        alt="Red apple"
+      />
+    </div>
     
-    <!-- Include the Nanify library -->
-    <script src="http://localhost:3001/nanify.js"></script>
-    <script>
-        // Initialize Nanify
-        Nanify.init();
-    </script>
+    <div class="image-container">
+      <h3>Medium Rectangle (300x200)</h3>
+      <img
+        mimetype="image/text-prompt"
+        prompt="a blue butterfly on a flower"
+        alt="Blue butterfly"
+      />
+    </div>
+    
+    <div class="image-container">
+      <h3>Wide Banner (400x150)</h3>
+      <img
+        mimetype="image/text-prompt"
+        prompt="panoramic view of a beach with palm trees"
+        alt="Beach panorama"
+      />
+    </div>
+  </div>
+
+  <h2>🔧 Example 7: Advanced Usage with All Attributes</h2>
+  <div class="image-container">
+    <h3>Using all available attributes together</h3>
+    <div class="code">
+&lt;img
+  mimetype="image/text-prompt"
+  prompt="futuristic cityscape at night with neon lights"
+  namespace="gallery/scifi"
+  caching="true"
+  alt="Futuristic city"
+/&gt;
+    </div>
+    <img
+      mimetype="image/text-prompt"
+      prompt="futuristic cityscape at night with neon lights"
+      namespace="gallery/scifi"
+      caching="true"
+      alt="Futuristic city"
+    />
+  </div>
+
+  <h2>🎯 Example 8: Shorter Syntax with type="prompt"</h2>
+  <div class="image-container">
+    <h3>You can also use the shorter type="prompt" syntax instead of mimetype="image/text-prompt"</h3>
+    <div class="code">
+&lt;img
+  type="prompt"
+  prompt="a cozy coffee shop with warm lighting and plants"
+  alt="Cozy coffee shop"
+/&gt;
+    </div>
+    <img
+      type="prompt"
+      prompt="a cozy coffee shop with warm lighting and plants"
+      alt="Cozy coffee shop"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ Both type="prompt" and mimetype="image/text-prompt" work identically
+    </p>
+  </div>
+
+  <h2>🔀 Example 9: Override Global site_id (if needed)</h2>
+  <div class="image-container">
+    <h3>You can still override the global site_id per image if needed</h3>
+    <div class="code">
+&lt;img
+  type="prompt"
+  prompt="a vintage typewriter on a wooden desk"
+  site_id="different-site-id"
+  alt="Vintage typewriter"
+/&gt;
+    </div>
+    <img
+      type="prompt"
+      prompt="a vintage typewriter on a wooden desk"
+      site_id="different-site-id"
+      alt="Vintage typewriter"
+    />
+    <p style="color: #888; font-style: italic;">
+      ↑ This image uses a different site_id that overrides the global one
+    </p>
+  </div>
+
+  <h2>📋 Testing Checklist</h2>
+  <div class="note">
+    <p><strong>After the page loads, verify:</strong></p>
+    <ul>
+      <li>✓ Images 1, 2, 4-7 should show API-generated images (or loading state)</li>
+      <li>✓ Image 3 should show a grey placeholder (no prompt provided)</li>
+      <li>✓ Image 8 uses the shorter type="prompt" syntax and works identically</li>
+      <li>✓ Image 9 should use a different site_id (check network request)</li>
+      <li>✓ Check browser console for Nanify debug messages about global site_id</li>
+      <li>✓ Inspect Network tab to see API requests being made with the correct site_id</li>
+      <li>✓ Verify URL parameters are correctly formatted</li>
+      <li>✓ The <code>mimetype</code> or <code>type</code> attribute should be removed after processing</li>
+      <li>✓ No <code>site_id</code> attribute needed on most images!</li>
+    </ul>
+  </div>
+
+  <!-- Load the Nanify library with global site_id configuration -->
+  <!-- For local testing, use the built version from dist/ -->
+  <script src="dist/nanify.js" data-api-url="http://localhost:3001" data-site-id="hamsters-dot-com"></script>
+  
+  <!-- Alternative: Use the minified version -->
+  <!-- <script src="dist/nanify.min.js" data-api-url="http://localhost:3001"></script> -->
+  
+  <!-- For module imports (uncomment if testing as module) -->
+  <!-- <script type="module">
+    import { init } from './dist/nanify.esm.js';
+    init({ 
+      apiUrl: 'http://localhost:3001',
+      debug: true 
+    });
+  </script> -->
+
 </body>
 </html>
-```
-
-### Using the JavaScript Library
-
-```javascript
-// Initialize with your API key
-Nanify.init({
-    apiKey: 'your_api_key_here',
-    apiUrl: 'http://localhost:3001'
-});
-
-// Generate an image programmatically
-Nanify.generate({
-    prompt: 'A futuristic city skyline',
-    namespace: 'blog',
-    width: 512,
-    height: 512
-}).then(result => {
-    console.log('Image URL:', result.url);
-    console.log('Image ID:', result.id);
-});
 ```
 
 ### Direct API Usage
 
 ```bash
-curl -X POST http://localhost:3001/image \
-  -H "Content-Type: application/json" \
-  -d '{
-    "api_key": "your_api_key_here",
-    "namespace": "blog",
-    "prompt": "A peaceful garden with flowers",
-    "width": 512,
-    "height": 512
-  }'
+wget http://localhost:3001/image?site_id=your-site-id&prompt=a_peaceful_hamster
 ```
 
 ## Troubleshooting Common Issues
@@ -463,9 +724,6 @@ Now that you have Nanify running locally:
 
 1. **Explore the Dashboard**: Browse generated images, manage sites, monitor credit usage
 2. **Read the API Documentation**: See [`api/API.md`](api/API.md:1) for detailed endpoint information
-3. **Check Examples**: View [`EXAMPLES.md`](EXAMPLES.md:1) for more usage patterns
-4. **Run Tests**: Execute `yarn test` to verify everything works
-5. **Prepare for Deployment**: Read [`DEPLOYMENT.md`](DEPLOYMENT.md:1) when ready for production
 
 ## Getting Help
 
